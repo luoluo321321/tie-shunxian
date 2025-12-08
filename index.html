@@ -1,16 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <title>铁顺先 · 二月二十六</title>
+    <meta charset="UTF-8">
+    <title>致独一无二的你</title>
     <style>
-        body { font-family: 'Arial', sans-serif; text-align: center; padding-top: 50px; background: #f0f9ff; }
-        h1 { color: #e74c3c; font-size: 3rem; }
-        p { font-size: 1.5rem; color: #2c3e50; }
+        body {
+            background: linear-gradient(135deg, #ffe0f0, #e1f5fe);
+            font-family: '华文行楷', cursive;
+            color: #4b2e83;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(75,46,131,0.3);
+            text-align: center;
+            max-width: 600px;
+        }
+        h1 {
+            color: #ff4081;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px #ffe0f0;
+        }
+        .photo-gallery {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        .photo-gallery img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ff4081;
+            transition: transform 0.3s;
+        }
+        .photo-gallery img:hover {
+            transform: rotate(360deg);
+        }
+        button {
+            margin: 15px;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #accept {
+            background: #ff4081;
+            color: white;
+        }
+        #reject {
+            background: #999;
+            color: white;
+        }
+        #accept:hover {
+            box-shadow: 0 0 20px #ff4081;
+            transform: scale(1.1);
+        }
+        #reject:hover {
+            box-shadow: 0 0 20px #999;
+        }
     </style>
 </head>
 <body>
-    <h1>铁顺先</h1>
-    <p>二月二十六 · 你的故事，永远闪亮</p>
-    <p>（小提示：如果这是你的纪念日，记得放张照片更暖心哦～）</p>
+    <div class="container">
+        <h1>亲爱的[她的名字]：</h1>
+        <div class="photo-gallery">
+            <img src="[你们的合照链接]" alt="回忆">
+            <img src="[她的照片链接]" alt="她">
+        </div>
+        <p style="font-size: 1.2em; line-height: 1.6;">
+            从[初遇日期]的第一次相遇开始，<br>
+            你的[具体特点，如"温柔笑容/灵动眼神"]就像春天的风，<br>
+            轻柔地吹进了我的世界。<br>
+            [具体回忆事件，如"记得那次图书馆的偶遇"]，<br>
+            让我明白了心动的真正模样。<br>
+            <br>
+            每个与你相处的瞬间都像珍宝：<br>
+            [列举3个共同经历的细节，如]<br>
+            "你认真听音乐时晃动的发梢"<br>
+            "下雨天共撑一把伞的温度"<br>
+            "深夜聊天时闪烁的眼神"<br>
+            <br>
+            我愿意用[具体承诺，如"每个清晨的咖啡香"]<br>
+            去延续这些美好的记忆。<br>
+            请给我一个机会，<br>
+            把这份心意变成永恒的篇章。
+        </p>
+        <div>
+            <button id="accept">我愿意❤️</button>
+            <button id="reject">再想想</button>
+        </div>
+        <script>
+            document.getElementById('accept').onclick = function() {
+                alert('太好了！现在开始，我会用[具体行动，如"每天写日记记录与你有关的一切"]来证明这份真心！');
+            };
+            document.getElementById('reject').onclick = function() {
+                this.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            };
+        </script>
+    </div>
 </body>
 </html>
