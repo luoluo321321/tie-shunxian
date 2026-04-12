@@ -2,112 +2,275 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>致独一无二的你</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐，我的女孩 ✨</title>
     <style>
+        :root {
+            --bg-1: #fff1f8;
+            --bg-2: #f3ecff;
+            --primary: #ff4f9a;
+            --primary-dark: #e63683;
+            --text: #4a3555;
+            --card: rgba(255, 255, 255, 0.78);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: linear-gradient(135deg, #ffe0f0, #e1f5fe);
-            font-family: '华文行楷', cursive;
-            color: #4b2e83;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
             margin: 0;
+            min-height: 100vh;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 10% 20%, #ffe4f2 0%, #ffeef9 25%, #f2ecff 60%, #e8f2ff 100%);
+            overflow-x: hidden;
         }
+
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            color: #ff8dc0;
+            opacity: 0.55;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(24px) scale(1.3);
+                opacity: 0;
+            }
+        }
+
         .container {
-            background: rgba(255,255,255,0.95);
-            padding: 40px 60px;
-            border-radius: 20px;
-            box-shadow: 0 0 30px rgba(75,46,131,0.3);
-            text-align: center;
-            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            width: min(920px, 92vw);
+            margin: 30px auto;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            box-shadow: 0 16px 45px rgba(124, 73, 146, 0.18);
+            padding: clamp(20px, 4vw, 48px);
         }
+
+        .badge {
+            display: inline-block;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: #ffe2f1;
+            color: #c72b77;
+            margin-bottom: 16px;
+        }
+
         h1 {
-            color: #ff4081;
-            margin-bottom: 30px;
-            text-shadow: 2px 2px 4px #ffe0f0;
+            margin: 0;
+            font-size: clamp(30px, 6vw, 54px);
+            line-height: 1.15;
+            color: #b71966;
         }
-        .photo-gallery {
-            display: flex;
-            justify-content: space-around;
-            margin: 30px 0;
+
+        .subtitle {
+            margin: 14px 0 0;
+            font-size: clamp(17px, 2.7vw, 23px);
+            color: #6c4f78;
         }
-        .photo-gallery img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 4px solid #ff4081;
-            transition: transform 0.3s;
+
+        .age-highlight {
+            margin: 28px 0;
+            background: linear-gradient(120deg, #ff5ca4, #ff7eb3, #b673ff);
+            color: white;
+            padding: 18px 20px;
+            border-radius: 18px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(255, 92, 164, 0.25);
         }
-        .photo-gallery img:hover {
-            transform: rotate(360deg);
-        }
-        button {
-            margin: 15px;
-            padding: 15px 30px;
+
+        .message {
             font-size: 18px;
-            border: none;
-            border-radius: 25px;
+            line-height: 1.9;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 18px;
+            padding: 18px 20px;
+            border: 1px solid #ffd8ec;
+        }
+
+        .timeline {
+            margin-top: 30px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 5px solid #ff78b8;
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .timeline-item h3 {
+            margin: 0 0 6px;
+            color: #c63f87;
+            font-size: 17px;
+        }
+
+        .timeline-item p {
+            margin: 0;
+            font-size: 15px;
+            color: #644872;
+        }
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            font-size: 16px;
+            padding: 12px 20px;
+            transition: all 0.25s ease;
         }
-        #accept {
-            background: #ff4081;
-            color: white;
+
+        #surpriseBtn {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(255, 79, 154, 0.32);
         }
-        #reject {
-            background: #999;
-            color: white;
+
+        #surpriseBtn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
         }
-        #accept:hover {
-            box-shadow: 0 0 20px #ff4081;
-            transform: scale(1.1);
+
+        #blessBtn {
+            background: #fff;
+            color: #b02168;
+            border: 1px solid #ffc3e1;
         }
-        #reject:hover {
-            box-shadow: 0 0 20px #999;
+
+        #blessBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 132, 186, 0.2);
+        }
+
+        .footer {
+            margin-top: 26px;
+            font-size: 14px;
+            color: #836590;
+        }
+
+        @media (max-width: 600px) {
+            .message {
+                font-size: 16px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>亲爱的[她的名字]：</h1>
-        <div class="photo-gallery">
-            <img src="[你们的合照链接]" alt="回忆">
-            <img src="[她的照片链接]" alt="她">
+    <div class="hearts" id="hearts"></div>
+
+    <main class="container">
+        <span class="badge">HAPPY BIRTHDAY</span>
+        <h1>生日快乐，我最爱的女孩 🎂</h1>
+        <p class="subtitle">今天你 28 岁啦，愿你继续被温柔包围，被幸福偏爱。</p>
+
+        <section class="age-highlight">
+            <span>28 岁 · 新的一岁 · 继续闪闪发光 ✨</span>
+        </section>
+
+        <section class="message">
+            亲爱的：<br>
+            谢谢你出现在我的生命里，
+            让平凡的每一天都变得可爱且值得期待。<br>
+            愿你在新的一岁里，
+            眼里有星辰，心中有暖阳，脚下有方向。<br>
+            我会继续陪你看日落、听晚风、吃你最爱的甜点，
+            和你一起把未来过成我们都喜欢的样子。❤️
+        </section>
+
+        <section class="timeline">
+            <article class="timeline-item">
+                <h3>🎁 愿望 01：永远快乐</h3>
+                <p>愿你每天都能笑得像今天一样明亮，烦恼都慢一点来。</p>
+            </article>
+            <article class="timeline-item">
+                <h3>🌷 愿望 02：永远被爱</h3>
+                <p>愿你始终被真诚、浪漫和坚定包围，永远有人懂你。</p>
+            </article>
+            <article class="timeline-item">
+                <h3>🌠 愿望 03：梦想成真</h3>
+                <p>愿你想做的事都顺顺利利，想去的地方都能抵达。</p>
+            </article>
+        </section>
+
+        <div class="actions">
+            <button id="surpriseBtn">点我收下生日惊喜</button>
+            <button id="blessBtn">查看专属生日祝福</button>
         </div>
-        <p style="font-size: 1.2em; line-height: 1.6;">
-            从[初遇日期]的第一次相遇开始，<br>
-            你的[具体特点，如"温柔笑容/灵动眼神"]就像春天的风，<br>
-            轻柔地吹进了我的世界。<br>
-            [具体回忆事件，如"记得那次图书馆的偶遇"]，<br>
-            让我明白了心动的真正模样。<br>
-            <br>
-            每个与你相处的瞬间都像珍宝：<br>
-            [列举3个共同经历的细节，如]<br>
-            "你认真听音乐时晃动的发梢"<br>
-            "下雨天共撑一把伞的温度"<br>
-            "深夜聊天时闪烁的眼神"<br>
-            <br>
-            我愿意用[具体承诺，如"每个清晨的咖啡香"]<br>
-            去延续这些美好的记忆。<br>
-            请给我一个机会，<br>
-            把这份心意变成永恒的篇章。
-        </p>
-        <div>
-            <button id="accept">我愿意❤️</button>
-            <button id="reject">再想想</button>
-        </div>
-        <script>
-            document.getElementById('accept').onclick = function() {
-                alert('太好了！现在开始，我会用[具体行动，如"每天写日记记录与你有关的一切"]来证明这份真心！');
-            };
-            document.getElementById('reject').onclick = function() {
-                this.style.transform = 'scale(1.2)';
-                setTimeout(() => {
-                    this.style.transform = 'scale(1)';
-                }, 300);
-            };
-        </script>
-    </div>
+
+        <p class="footer">Made with love · For my 28-year-old birthday girl 💖</p>
+    </main>
+
+    <script>
+        const heartsWrap = document.getElementById('hearts');
+
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = ['❤', '💗', '💖', '💕'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (12 + Math.random() * 24) + 'px';
+            heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+            heartsWrap.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 15000);
+        }
+
+        for (let i = 0; i < 26; i++) {
+            setTimeout(createHeart, i * 240);
+        }
+        setInterval(createHeart, 550);
+
+        document.getElementById('surpriseBtn').addEventListener('click', () => {
+            alert('生日快乐宝贝！🎂\n愿你的 28 岁，所愿皆所得，所行皆坦途。\n以后每一个生日，我都想陪你一起过。');
+        });
+
+        document.getElementById('blessBtn').addEventListener('click', () => {
+            alert('给你一份专属祝福：\n今天要开心，明天要更开心，\n今年要幸福，明年要更幸福！💝');
+        });
+    </script>
 </body>
 </html>
